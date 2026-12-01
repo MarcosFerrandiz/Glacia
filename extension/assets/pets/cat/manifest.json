@@ -1,0 +1,20 @@
+{
+  "kind": "cat",
+  "frameWidth": 72,
+  "frameHeight": 60,
+  "frames": 6,
+  "fps": 5.0,
+  "facing": "left",
+  "displayHeight": 60,
+  "speedScale": 1.33,
+  "footprint": {
+    "radius": 5.0,
+    "depth": 0.35,
+    "offset": 5.0
+  },
+  "idleFrame": 0,
+  "jumpFrame": 2,
+  "source": "https://opengameart.org/content/cat-sprites",
+  "author": "Shepardskin",
+  "license": "CC0 1.0"
+}

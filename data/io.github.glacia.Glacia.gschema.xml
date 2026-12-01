@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="glacia">
+  <!--
+    Efectos ambientales sobre el escritorio: nieve, lluvia, luces y más.
+    La ruta de dconf es compartida por la aplicación, el overlay y la extensión
+    de GNOME Shell, de modo que todos ven la misma configuración.
+  -->
+  <schema id="io.github.glacia.Glacia" path="/io/github/glacia/Glacia/">
+    <key name="effect" type="s">
+      <default>'snow'</default>
+      <choices>
+        <choice value='snow'/>
+        <choice value='rain'/>
+        <choice value='leaves'/>
+        <choice value='petals'/>
+        <choice value='fireflies'/>
+        <choice value='images'/>
+      </choices>
+      <summary>Efecto activo</summary>
+      <description>
+        Efecto ambiental en curso. En la Fase 1 solo snow y rain están
+        implementados; el resto cae en snow hasta la Fase 3.
+      </description>
+    </key>
+
+    <key name="intensity" type="i">
+      <default>160</default>
+      <range min="10" max="1200"/>
+      <summary>Número de partículas</summary>
+      <description>Cantidad máxima de partículas simultáneas.</description>
+    </key>
+
+    <key name="size" type="d">
+      <default>2.5</default>
+      <range min="0.5" max="30.0"/>
+      <summary>Tamaño base de partícula</summary>
+      <description>Radio de referencia en píxeles lógicos.</description>
+    </key>
+
+    <key name="speed" type="d">
+      <default>70.0</default>
+      <range min="5.0" max="500.0"/>
+      <summary>Velocidad de caída</summary>
+      <description>Píxeles lógicos por segundo.</description>
+    </key>
+
+    <key name="wind" type="d">
+      <default>0.0</default>
+      <range min="-200.0" max="200.0"/>
+      <summary>Viento / deriva horizontal</summary>
+      <description>Desplazamiento horizontal en píxeles por segundo.</description>
+    </key>
+
+    <key name="paused" type="b">
+      <default>false</default>
+      <summary>Efectos en pausa</summary>
+      <description>Cuando está activo, no se simula ni se redibuja nada.</description>
+    </key>
+
+    <key name="overlay-mode" type="s">
+      <default>'above'</default>
+      <choices>
+        <choice value='above'/>
+        <choice value='background'/>
+      </choices>
+      <summary>Dónde dibujar el efecto</summary>
+      <description>
+        above: sobre las ventanas. background: solo sobre el fondo del
+        escritorio, por debajo de las ventanas.
+      </description>
+    </key>
+
+    <key name="monitors" type="as">
+      <default>[]</default>
+      <summary>Monitores seleccionados</summary>
+      <description>
+        Lista de conectores (por ejemplo HDMI-1). Vacío significa todos.
+      </description>
+    </key>
+
+    <key name="accumulate" type="b">
+      <default>true</default>
+      <summary>Acumulación de nieve</summary>
+      <description>Montículo de nieve en el borde inferior de la pantalla.</description>
+    </key>
+
+
+    <key name="accumulation-height" type="d">
+      <default>36.0</default>
+      <range min="0.0" max="160.0"/>
+      <summary>Altura máxima del montículo</summary>
+      <description>En píxeles lógicos desde el borde inferior.</description>
+    </key>
+
+    <key name="accumulation-rate" type="d">
+      <default>1.5</default>
+      <range min="0.1" max="3.0"/>
+      <summary>Velocidad de acumulación</summary>
+    </key>
+
+    <key name="lights-enabled" type="b">
+      <default>false</default>
+      <summary>Guirnalda de luces navideñas</summary>
+      <description>
+        Capa independiente de la nieve: una guirnalda colgante en el borde
+        superior de cada monitor.
+      </description>
+    </key>
+
+    <key name="lights-palette" type="s">
+      <default>'classic'</default>
+      <choices>
+        <choice value='classic'/>
+        <choice value='aurora'/>
+        <choice value='candy'/>
+        <choice value='warm-white'/>
+      </choices>
+      <summary>Paleta de colores de las luces</summary>
+    </key>
+
+    <key name="lights-scene" type="s">
+      <default>'twinkle'</default>
+      <choices>
+        <choice value='twinkle'/>
+        <choice value='chase'/>
+        <choice value='warm'/>
+      </choices>
+      <summary>Escena de animación</summary>
+      <description>twinkle: parpadeo suave; chase: pulso que recorre la guirnalda; warm: respiración lenta.</description>
+    </key>
+
+    <key name="lights-count" type="i">
+      <default>24</default>
+      <range min="6" max="80"/>
+      <summary>Bombillas por monitor</summary>
+    </key>
+
+    <key name="lights-brightness" type="d">
+      <default>1.0</default>
+      <range min="0.1" max="1.0"/>
+      <summary>Brillo de las bombillas</summary>
+    </key>
+
+    <key name="lights-twinkle" type="d">
+      <default>1.0</default>
+      <range min="0.0" max="3.0"/>
+      <summary>Velocidad del parpadeo</summary>
+      <description>0 deja las luces fijas.</description>
+    </key>
+
+    <key name="lights-sag" type="d">
+      <default>70.0</default>
+      <range min="0.0" max="160.0"/>
+      <summary>Caída de la guirnalda</summary>
+      <description>Cuánto cuelga la curva en el centro, en píxeles lógicos.</description>
+    </key>
+
+    <key name="lights-top-margin" type="d">
+      <default>0.0</default>
+      <range min="0.0" max="200.0"/>
+      <summary>Margen superior</summary>
+      <description>
+        Separación extra respecto al borde superior (en GNOME se suma a la
+        altura del panel).
+      </description>
+    </key>
+
+    <key name="lights-bulb-size" type="d">
+      <default>7.0</default>
+      <range min="2.0" max="14.0"/>
+      <summary>Tamaño de las bombillas</summary>
+    </key>
+
+    <key name="lights-spans" type="i">
+      <default>4</default>
+      <range min="1" max="12"/>
+      <summary>Tramos en U por monitor</summary>
+      <description>
+        Cada tramo se ancla al borde superior en sus dos extremos, con un
+        gancho visible, y lleva sus propias bombillas repartidas por el cable.
+      </description>
+    </key>
+
+    <key name="shovel-mode" type="b">
+      <default>false</default>
+      <summary>Modo pala</summary>
+      <description>
+        Mientras está activo, arrastrar sobre la nieve acumulada la retira.
+        La franja inferior captura el puntero solo en este modo; se apaga sola
+        tras 60 segundos sin usarla.
+      </description>
+    </key>
+
+    <key name="critter-kind" type="s">
+      <default>'cat'</default>
+      <choices>
+        <choice value='cat'/>
+        <choice value='penguin'/>
+        <choice value='yeti'/>
+      </choices>
+      <summary>Mascota</summary>
+      <description>Gato, pingüino o yeti.</description>
+    </key>
+
+    <key name="critter-enabled" type="b">
+      <default>true</default>
+      <summary>Mascota paseante</summary>
+      <description>Una mascota cruza de vez en cuando por encima de la nieve.</description>
+    </key>
+
+    <key name="critter-interval" type="d">
+      <default>3.0</default>
+      <range min="1.0" max="15.0"/>
+      <summary>Cada cuántos minutos aparece el yeti</summary>
+    </key>
+
+    <key name="critter-speed" type="d">
+      <default>30.0</default>
+      <range min="15.0" max="70.0"/>
+      <summary>Velocidad de la mascota</summary>
+      <description>Píxeles lógicos por segundo.</description>
+    </key>
+
+    <key name="critter-call" type="u">
+      <default>0</default>
+      <summary>Llamar a la mascota</summary>
+      <description>Se incrementa desde la bandeja para invocarlo al momento.</description>
+    </key>
+
+    <key name="render-fps" type="i">
+      <default>60</default>
+      <range min="15" max="120"/>
+      <summary>Fotogramas por segundo</summary>
+      <description>
+        Límite de repintado de las partículas. 30 reduce a la mitad el trabajo
+        de CPU/GPU a costa de una animación algo menos fluida.
+      </description>
+    </key>
+
+    <key name="lite-mode" type="b">
+      <default>false</default>
+      <summary>Modo ligero</summary>
+      <description>
+        En GNOME, la aplicación activa la extensión y se cierra en lugar de
+        quedarse en la bandeja. Ahorra ~70 MB de RAM; los ajustes se abren con
+        «glacia --settings».
+      </description>
+    </key>
+
+    <key name="language" type="s">
+      <default>'en'</default>
+      <choices>
+        <choice value='en'/>
+        <choice value='es'/>
+        <choice value='system'/>
+      </choices>
+      <summary>Language</summary>
+      <description>Interface language. English is the default.</description>
+    </key>
+
+    <key name="plow-enabled" type="b">
+      <default>true</default>
+      <summary>Quitanieves automático</summary>
+      <description>Un quitanieves cruza cada cierto tiempo si hay nieve acumulada.</description>
+    </key>
+
+    <key name="plow-interval" type="d">
+      <default>5.0</default>
+      <range min="1.0" max="30.0"/>
+      <summary>Cada cuántos minutos pasa el quitanieves</summary>
+    </key>
+
+    <key name="clear-count" type="u">
+      <default>0</default>
+      <summary>Contador de limpieza</summary>
+      <description>
+        Se incrementa desde la bandeja para pedir a los renderizadores que
+        limpien la acumulación de nieve.
+      </description>
+    </key>
+  </schema>
+</schemalist>

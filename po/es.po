@@ -1,0 +1,314 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Glacia 0.7.0\n"
+"Report-Msgid-Bugs-To: https://github.com/MarcosFerrandiz/Glacia/issues\n"
+"POT-Creation-Date: 2026-12-01 00:00+0000\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Glacia <glacia@users.noreply.github.com>\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Show only the overlay (debugging)"
+msgstr "Mostrar solo la superposición (depuración)"
+
+msgid "Pause or resume the effects"
+msgstr "Pausar o reanudar los efectos"
+
+msgid "Open the settings window"
+msgstr "Abrir la ventana de ajustes"
+
+msgid "Quit the running instance"
+msgstr "Cerrar la instancia en ejecución"
+
+msgid "Exit automatically after N seconds (tests)"
+msgstr "Salir automáticamente tras N segundos (pruebas)"
+
+msgid "Show the version"
+msgstr "Mostrar la versión"
+
+msgid "Session autostart"
+msgstr "Arranque automático de la sesión"
+
+msgid "Not needed on this backend."
+msgstr "No hace falta en este backend."
+
+msgid "Extension enabled."
+msgstr "Extensión activada."
+
+msgid "Enabled for the next login: log out and back in."
+msgstr "Activada para el próximo inicio de sesión: reinicia la sesión."
+
+msgid "Could not enable it automatically."
+msgstr "No se pudo activar automáticamente."
+
+msgid "Snowplow"
+msgstr "Quitanieves"
+
+msgid "Call the pet"
+msgstr "Llamar a la mascota"
+
+msgid "Shovel"
+msgstr "Pala"
+
+msgid "Settings…"
+msgstr "Ajustes…"
+
+msgid "Quit"
+msgstr "Salir"
+
+msgid "Snow"
+msgstr "Nieve"
+
+msgid "+ lights"
+msgstr "+ luces"
+
+msgid "(paused)"
+msgstr "(en pausa)"
+
+msgid "Above windows"
+msgstr "Sobre las ventanas"
+
+msgid "Desktop only"
+msgstr "Solo escritorio"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Classic"
+msgstr "Clásica"
+
+msgid "Aurora"
+msgstr "Aurora"
+
+msgid "Candy"
+msgstr "Caramelo"
+
+msgid "Warm white"
+msgstr "Blanco cálido"
+
+msgid "Cat"
+msgstr "Gato"
+
+msgid "Penguin"
+msgstr "Pingüino"
+
+msgid "Yeti"
+msgstr "Yeti"
+
+msgid "Soft twinkle"
+msgstr "Parpadeo suave"
+
+msgid "Chase"
+msgstr "Persecución"
+
+msgid "Breathing"
+msgstr "Respiración"
+
+msgid "Ambient effects"
+msgstr "Efectos ambientales"
+
+msgid "Reset"
+msgstr "Restablecer"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Choose the language of the app."
+msgstr "Elige el idioma de la aplicación."
+
+msgid "Snow that falls on your desktop."
+msgstr "Nieve que cae sobre tu escritorio."
+
+msgid "Pause effects"
+msgstr "Pausar efectos"
+
+msgid "Stops the simulation without closing the app."
+msgstr "Detiene la simulación sin cerrar la aplicación."
+
+msgid "Intensity"
+msgstr "Intensidad"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Speed"
+msgstr "Velocidad"
+
+msgid "Wind"
+msgstr "Viento"
+
+msgid "Holiday lights"
+msgstr "Luces navideñas"
+
+msgid "Hanging garland at the top edge, independent of the snow."
+msgstr "Guirnalda colgante en el borde superior, independiente de la nieve."
+
+msgid "Enable garland"
+msgstr "Activar guirnalda"
+
+msgid "Palette"
+msgstr "Paleta"
+
+msgid "Scene"
+msgstr "Escena"
+
+msgid "U spans"
+msgstr "Tramos en U"
+
+msgid "Bulbs"
+msgstr "Bombillas"
+
+msgid "Brightness"
+msgstr "Brillo"
+
+msgid "Twinkle"
+msgstr "Parpadeo"
+
+msgid "Sag"
+msgstr "Caída"
+
+msgid "Top margin"
+msgstr "Margen superior"
+
+msgid "Bulb size"
+msgstr "Tamaño de bombilla"
+
+msgid "Accumulation"
+msgstr "Acumulación"
+
+msgid "Snow that stays at the bottom edge of the screen."
+msgstr "Nieve que se queda en el borde inferior de la pantalla."
+
+msgid "Accumulate snow"
+msgstr "Acumular nieve"
+
+msgid "Maximum height"
+msgstr "Altura máxima"
+
+msgid "Accumulation speed"
+msgstr "Velocidad de acumulación"
+
+msgid "Automatic snowplow"
+msgstr "Quitanieves automático"
+
+msgid "Passes every so often if there is accumulated snow."
+msgstr "Pasa cada cierto tiempo si hay nieve acumulada."
+
+msgid "Passes every (min)"
+msgstr "Pasa cada (min)"
+
+msgid "Send snowplow"
+msgstr "Enviar quitanieves"
+
+msgid "Crosses the screen and clears the snow in its path."
+msgstr "Cruza la pantalla y retira la nieve a su paso."
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Fun"
+msgstr "Diversión"
+
+msgid "Shovel to clear snow and a pet that walks on it."
+msgstr "Pala para retirar nieve y una mascota que pasea por ella."
+
+msgid "Shovel mode"
+msgstr "Modo pala"
+
+msgid "Drag over the snow to clear it; turns off after 60 s."
+msgstr "Arrastra sobre la nieve para quitarla; se apaga solo a los 60 s."
+
+msgid "Pet"
+msgstr "Mascota"
+
+msgid "Wandering pet"
+msgstr "Mascota paseante"
+
+msgid "Crosses the snow every so often and leaves footprints."
+msgstr "Cruza de vez en cuando por encima de la nieve y deja huellas."
+
+msgid "Appears every (min)"
+msgstr "Aparece cada (min)"
+
+msgid "Pet speed"
+msgstr "Velocidad de la mascota"
+
+msgid "Summons it right away."
+msgstr "La invoca al momento."
+
+msgid "Call"
+msgstr "Llamar"
+
+msgid "Performance"
+msgstr "Rendimiento"
+
+msgid "Frames per second"
+msgstr "Fotogramas por segundo"
+
+msgid "Lite mode"
+msgstr "Modo ligero"
+
+msgid "On GNOME, the app enables the extension and exits at login (saves ~70 MB). The tray disappears; open settings with «glacia --settings»."
+msgstr "En GNOME, la app activa la extensión y se cierra al iniciar sesión (ahorra ~70 MB). La bandeja desaparece; abre ajustes con «glacia --settings»."
+
+msgid "Only available on GNOME."
+msgstr "Solo disponible en GNOME."
+
+msgid "Overlay"
+msgstr "Superposición"
+
+msgid "Where to draw"
+msgstr "Dónde dibujar"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Backend"
+msgstr "Backend"
+
+msgid "GNOME extension"
+msgstr "Extensión de GNOME"
+
+msgid "Enable"
+msgstr "Activar"
+
+msgid "Version {version} · GPL-3.0-or-later"
+msgstr "Versión {version} · GPL-3.0-or-later"
+
+msgid "Repository"
+msgstr "Repositorio"
+
+msgid "Installed and active."
+msgstr "Instalada y activa."
+
+msgid "Disabled: «gnome-extensions enable glacia@glacia.github.io»."
+msgstr "Desactivada: «gnome-extensions enable glacia@glacia.github.io»."
+
+msgid "Failed to load: check «journalctl --user -b | grep glacia»."
+msgstr "Error al cargar: revisa «journalctl --user -b | grep glacia»."
+
+msgid "Installed; log out and back in so GNOME loads it."
+msgstr "Instalada; reinicia la sesión para que GNOME la cargue."
+
+msgid "Not installed: run ./dev-install.sh and log out."
+msgstr "No instalada: ejecuta ./dev-install.sh y reinicia la sesión."
+
+msgid "Unknown status."
+msgstr "Estado desconocido."
+
+msgid "Wayland overlay (layer-shell)"
+msgstr "overlay Wayland (layer-shell)"
+
+msgid "always-on-top X11 window with click-through"
+msgstr "ventana X11 siempre visible con clics transparentes"
+
+msgid "GNOME Shell extension"
+msgstr "extensión de GNOME Shell"
+
+msgid "preview window"
+msgstr "ventana de previsualización"
+

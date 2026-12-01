@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Glacia
+GenericName=Ambient effects
+GenericName[es]=Efectos ambientales
+Comment=Snow and decorative lights on your desktop without getting in the way
+Comment[es]=Nieve y luces decorativas sobre tu escritorio sin interferir con tu trabajo
+Exec=glacia
+Icon=io.github.glacia.Glacia
+Terminal=false
+Type=Application
+Categories=Settings;
+Keywords=snow;lights;effects;ambient;overlay;nieve;luces;efectos;
+StartupNotify=false
+StartupWMClass=glacia
+X-GNOME-UsesNotifications=true

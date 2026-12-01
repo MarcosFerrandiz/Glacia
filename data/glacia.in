@@ -1,0 +1,9 @@
+#!@PYTHON@
+"""Lanzador instalado como ``glacia``."""
+
+import sys
+
+from glacia.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+.venv/
+*.gresource
+extension/schemas/
+builddir/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/

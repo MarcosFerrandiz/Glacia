@@ -1,0 +1,5 @@
+src/glacia/app.py
+src/glacia/config.py
+src/glacia/platform/detect.py
+src/glacia/tray/__init__.py
+src/glacia/ui/settings_window.py

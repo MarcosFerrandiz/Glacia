@@ -1,0 +1,9 @@
+{
+  "uuid": "glacia@glacia.github.io",
+  "name": "Glacia",
+  "description": "Efectos ambientales (nieve y lluvia) sobre el escritorio, con clics transparentes.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "url": "https://github.com/MarcosFerrandiz/Glacia",
+  "version-name": "0.7.0",
+  "session-modes": ["user"]
+}

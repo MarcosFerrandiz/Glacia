@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.glacia.Glacia</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Glacia</name>
+  <summary>Ambient effects and decorative lights for your desktop</summary>
+  <summary xml:lang="es">Efectos ambientales y luces decorativas para el escritorio</summary>
+
+  <description>
+    <p>
+      Glacia adds snow and decorative lights to your desktop without getting
+      in the way: the effect layer is transparent and lets clicks, keyboard and
+      focus through to your work.
+    </p>
+    <p>
+      It includes a hanging holiday garland at the top edge, with color
+      palettes, twinkle scenes and independent controls.
+    </p>
+    <p>
+      It works natively on KDE Plasma Wayland, Sway and Hyprland through the
+      layer-shell protocol; on X11 it uses an always-on-top window with an
+      empty input region; and on GNOME Wayland a GNOME Shell extension draws
+      above the windows or behind them.
+    </p>
+    <p>
+      Configuration lives in GSettings and is shared by every component. No
+      accounts, telemetry or network connections.
+    </p>
+    <p xml:lang="es">
+      Glacia añade nieve y luces decorativas a tu escritorio sin interferir
+      con el trabajo: la capa de efectos es transparente y deja pasar los
+      clics, el teclado y el foco.
+    </p>
+    <p xml:lang="es">
+      Incluye una guirnalda navideña colgante en el borde superior, con paletas
+      de color, escenas de parpadeo y controles independientes.
+    </p>
+    <p xml:lang="es">
+      Funciona de forma nativa en KDE Plasma Wayland, Sway y Hyprland mediante
+      layer-shell; en X11 usa una ventana siempre visible con región de entrada
+      vacía; y en GNOME Wayland utiliza una extensión de GNOME Shell que dibuja
+      sobre las ventanas o detrás de ellas.
+    </p>
+    <p xml:lang="es">
+      La configuración vive en GSettings y es compartida por todos los
+      componentes. Sin cuentas, telemetría ni conexiones de red.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.glacia.Glacia.desktop</launchable>
+  <provides>
+    <binary>glacia</binary>
+  </provides>
+  <url type="homepage">https://github.com/MarcosFerrandiz/Glacia</url>
+  <url type="bugtracker">https://github.com/MarcosFerrandiz/Glacia/issues</url>
+
+  <developer id="io.github.glacia">
+    <name>Glacia</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Utility</category>
+    <category>Settings</category>
+  </categories>
+
+  <releases>
+    <release version="0.7.0" date="2026-12-01">
+      <description>
+        <p>Adds a language selector (English, Spanish or system) with English
+           as the default and live switching, and limits the effects to snow
+           for now.</p>
+      </description>
+    </release>
+    <release version="0.6.1" date="2026-12-01">
+      <description>
+        <p>Streamlines the quick menu: snowplow, call the pet, shovel, settings
+           and quit, with emoji and separators.</p>
+      </description>
+    </release>
+    <release version="0.6.0" date="2026-12-01">
+      <description>
+        <p>Adds the snowplow: a vehicle that crosses the screen clearing snow
+           in its path, on demand or automatically every 5 minutes.</p>
+      </description>
+    </release>
+    <release version="0.5.1" date="2026-12-01">
+      <description>
+        <p>Fixes the cat's orientation, keeps the pet visible in the overview
+           and replaces the text bubble with its own click animations: flip,
+           spin with sparks and roar with a shockwave.</p>
+      </description>
+    </release>
+    <release version="0.5.0" date="2026-12-01">
+      <description>
+        <p>Adds three selectable pets: a cat and a penguin with CC0 sprites
+           and a redesigned vector yeti. Each one walks, leaves footprints and
+           reacts when clicked.</p>
+      </description>
+    </release>
+    <release version="0.4.0" date="2026-12-01">
+      <description>
+        <p>Adds the shovel to clear snow by dragging and a yeti that crosses
+           the snow pile, leaves footprints and reacts when clicked.</p>
+      </description>
+    </release>
+    <release version="0.3.4" date="2026-12-01">
+      <description>
+        <p>Removes snow on window edges. Accumulation now stays only as a pile
+           at the bottom edge of the screen.</p>
+      </description>
+    </release>
+    <release version="0.3.3" date="2026-12-01">
+      <description>
+        <p>Fixes the snow caps on windows: Mutter 51 removed get_maximized()
+           and the exception prevented them from drawing. Drawing is also
+           isolated per window and the appearance threshold is lower.</p>
+      </description>
+    </release>
+    <release version="0.3.2" date="2026-12-01">
+      <description>
+        <p>Progressive accumulation (height rises smoothly and the edge only
+           appears where there is snow), window caps proportional to the level,
+           hidden during workspace switches and no caps on maximized windows.</p>
+      </description>
+    </release>
+    <release version="0.3.1" date="2026-12-01">
+      <description>
+        <p>Fixes the animation freeze: the overlay/accumulation called a method
+           on the wrong wrapper and raised an exception every frame. The
+           animation loop is also hardened.</p>
+      </description>
+    </release>
+    <release version="0.3.0" date="2026-12-01">
+      <description>
+        <p>Snow accumulation: a pile at the bottom edge of the screen and a
+           thin layer on the top edge of each window, with height, speed and a
+           clear button.</p>
+      </description>
+    </release>
+    <release version="0.2.5" date="2026-12-01">
+      <description>
+        <p>Snow and lights no longer intercept window dragging thanks to
+           hidden-from-pick, and stay visible. Adds an FPS cap and lite mode to
+           reduce CPU and memory use.</p>
+      </description>
+    </release>
+    <release version="0.2.4" date="2026-12-01">
+      <description>
+        <p>In the overview, snow and lights draw above the thumbnails and hide
+           only while dragging windows, so moving windows between workspaces
+           keeps working.</p>
+      </description>
+    </release>
+    <release version="0.2.3" date="2026-12-01">
+      <description>
+        <p>Session autostart, enabling/disabling the extension together with
+           the app, and effects visible in the overview without interfering
+           with window dragging.</p>
+      </description>
+    </release>
+    <release version="0.2.2" date="2026-11-30">
+      <description>
+        <p>Fixes interference with dragging windows between workspaces by
+           hiding the layers during the overview, and removes errors from
+           destroyed actors when rebuilding the scene.</p>
+      </description>
+    </release>
+    <release version="0.2.1" date="2026-11-30">
+      <description>
+        <p>Redesigns the garland: several U-shaped spans anchored at the very
+           top with visible hooks, a thicker cable and larger, brighter C9
+           bulbs with caps.</p>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-11-30">
+      <description>
+        <p>Adds the holiday garland at the top edge, with palettes, twinkle
+           scenes and controls independent of the snow. Reduces the default
+           snowflake size.</p>
+      </description>
+    </release>
+    <release version="0.1.1" date="2026-11-30">
+      <description>
+        <p>Fixes the animation on GNOME (the timeline did not advance), double
+           scaling on HiDPI screens and the D-Bus menu structure that broke the
+           tray.</p>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-11-30">
+      <description>
+        <p>First phase: click-through overlay, snow and rain engine, system
+           tray and basic settings.</p>
+      </description>
+    </release>
+  </releases>
+</component>

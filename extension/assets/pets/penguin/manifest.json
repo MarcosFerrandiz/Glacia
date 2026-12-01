@@ -1,0 +1,20 @@
+{
+  "kind": "penguin",
+  "frameWidth": 30,
+  "frameHeight": 45,
+  "frames": 6,
+  "fps": 10.0,
+  "facing": "right",
+  "displayHeight": 45,
+  "speedScale": 0.87,
+  "footprint": {
+    "radius": 4.0,
+    "depth": 0.3,
+    "offset": 4.0
+  },
+  "idleFrame": 0,
+  "jumpFrame": 2,
+  "source": "https://opengameart.org/content/penguin-for-loderunner",
+  "author": "biodegradableguy",
+  "license": "CC0 1.0"
+}
