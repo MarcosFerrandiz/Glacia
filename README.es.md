@@ -313,7 +313,13 @@ gsettings set io.github.glacia.Glacia render-fps 30
 
    No debe haber `clutter_timeline_start` ni errores del AppIndicator.
 
-## 12. Licencia
+## 12. Seguridad
+
+Glacia se ejecuta como tu usuario, sin servicio de red ni telemetría. Consulta
+[SECURITY.md](SECURITY.md) para el modelo de amenazas y cómo reportar una
+vulnerabilidad de forma privada.
+
+## 13. Licencia
 
 GPL-3.0-or-later. Consulta [LICENSE](LICENSE).
 

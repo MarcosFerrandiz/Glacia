@@ -49,11 +49,17 @@ mkdir -p "$EXT/schemas"
 install -m 644 "$ROOT/data/io.github.glacia.Glacia.gschema.xml" "$EXT/schemas/"
 glib-compile-schemas "$EXT/schemas"
 
-cat > "$BIN/glacia" <<EOF
-#!/usr/bin/env bash
-export PYTHONPATH="$ROOT/src\${PYTHONPATH:+:\$PYTHONPATH}"
-exec "$(command -v "$PYTHON")" -m glacia "\$@"
-EOF
+python_bin="$(command -v "$PYTHON" || true)"
+if [ -z "$python_bin" ]; then
+  echo "No se encontró el intérprete: $PYTHON" >&2
+  exit 1
+fi
+{
+  printf '%s\n' '#!/usr/bin/env bash'
+  printf 'repo_src=%q\n' "$ROOT/src"
+  printf '%s\n' 'export PYTHONPATH="$repo_src${PYTHONPATH:+:$PYTHONPATH}"'
+  printf 'exec %q -m glacia "$@"\n' "$python_bin"
+} > "$BIN/glacia"
 chmod +x "$BIN/glacia"
 
 if command -v update-desktop-database >/dev/null 2>&1; then

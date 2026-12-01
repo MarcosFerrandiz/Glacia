@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Glacia 0.7.0\n"
-"Report-Msgid-Bugs-To: https://github.com/MarcosFerrandiz/Glacia/issues\n"
-"POT-Creation-Date: 2026-12-01 00:00+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 15:37+0100\n"
 "PO-Revision-Date: 2026-12-01 00:00+0000\n"
 "Last-Translator: Glacia <glacia@users.noreply.github.com>\n"
 "Language-Team: Spanish\n"
@@ -12,303 +12,408 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: src/glacia/app.py:63
 msgid "Show only the overlay (debugging)"
 msgstr "Mostrar solo la superposición (depuración)"
 
+#: src/glacia/app.py:67
 msgid "Pause or resume the effects"
 msgstr "Pausar o reanudar los efectos"
 
+#: src/glacia/app.py:71
 msgid "Open the settings window"
 msgstr "Abrir la ventana de ajustes"
 
+#: src/glacia/app.py:75
 msgid "Quit the running instance"
 msgstr "Cerrar la instancia en ejecución"
 
+#: src/glacia/app.py:79
 msgid "Exit automatically after N seconds (tests)"
 msgstr "Salir automáticamente tras N segundos (pruebas)"
 
+#: src/glacia/app.py:83
 msgid "Show the version"
 msgstr "Mostrar la versión"
 
+#: src/glacia/app.py:87
 msgid "Session autostart"
 msgstr "Arranque automático de la sesión"
 
+#: src/glacia/app.py:288 src/glacia/ui/settings_window.py:461
 msgid "Not needed on this backend."
 msgstr "No hace falta en este backend."
 
+#: src/glacia/app.py:292 src/glacia/app.py:296
 msgid "Extension enabled."
 msgstr "Extensión activada."
 
+#: src/glacia/app.py:302
 msgid "Enabled for the next login: log out and back in."
 msgstr "Activada para el próximo inicio de sesión: reinicia la sesión."
 
+#: src/glacia/app.py:304
 msgid "Could not enable it automatically."
 msgstr "No se pudo activar automáticamente."
 
+#: src/glacia/tray/__init__.py:25
 msgid "Snowplow"
 msgstr "Quitanieves"
 
+#: src/glacia/tray/__init__.py:26 src/glacia/ui/settings_window.py:316
 msgid "Call the pet"
 msgstr "Llamar a la mascota"
 
+#: src/glacia/tray/__init__.py:29
 msgid "Shovel"
 msgstr "Pala"
 
+#: src/glacia/tray/__init__.py:35
 msgid "Settings…"
 msgstr "Ajustes…"
 
+#: src/glacia/tray/__init__.py:36
 msgid "Quit"
 msgstr "Salir"
 
+#: src/glacia/tray/__init__.py:63 src/glacia/tray/__init__.py:106
+#: src/glacia/ui/settings_window.py:138
 msgid "Snow"
 msgstr "Nieve"
 
+#: src/glacia/tray/__init__.py:108
 msgid "+ lights"
 msgstr "+ luces"
 
+#: src/glacia/tray/__init__.py:110
 msgid "(paused)"
 msgstr "(en pausa)"
 
+#: src/glacia/ui/settings_window.py:22
 msgid "Above windows"
 msgstr "Sobre las ventanas"
 
+#: src/glacia/ui/settings_window.py:23
 msgid "Desktop only"
 msgstr "Solo escritorio"
 
+#: src/glacia/ui/settings_window.py:29
 msgid "System"
 msgstr "Sistema"
 
+#: src/glacia/ui/settings_window.py:33
 msgid "Classic"
 msgstr "Clásica"
 
+#: src/glacia/ui/settings_window.py:34
 msgid "Aurora"
 msgstr "Aurora"
 
+#: src/glacia/ui/settings_window.py:35
 msgid "Candy"
 msgstr "Caramelo"
 
+#: src/glacia/ui/settings_window.py:36
 msgid "Warm white"
 msgstr "Blanco cálido"
 
+#: src/glacia/ui/settings_window.py:42
 msgid "Cat"
 msgstr "Gato"
 
+#: src/glacia/ui/settings_window.py:43
 msgid "Penguin"
 msgstr "Pingüino"
 
+#: src/glacia/ui/settings_window.py:44
 msgid "Yeti"
 msgstr "Yeti"
 
+#: src/glacia/ui/settings_window.py:48
 msgid "Soft twinkle"
 msgstr "Parpadeo suave"
 
+#: src/glacia/ui/settings_window.py:49
 msgid "Chase"
 msgstr "Persecución"
 
+#: src/glacia/ui/settings_window.py:50
 msgid "Breathing"
 msgstr "Respiración"
 
+#: src/glacia/ui/settings_window.py:83 src/glacia/ui/settings_window.py:121
 msgid "Ambient effects"
 msgstr "Efectos ambientales"
 
+#: src/glacia/ui/settings_window.py:86
 msgid "Reset"
 msgstr "Restablecer"
 
+#: src/glacia/ui/settings_window.py:129 src/glacia/ui/settings_window.py:132
 msgid "Language"
 msgstr "Idioma"
 
+#: src/glacia/ui/settings_window.py:130
 msgid "Choose the language of the app."
 msgstr "Elige el idioma de la aplicación."
 
+#: src/glacia/ui/settings_window.py:139
 msgid "Snow that falls on your desktop."
 msgstr "Nieve que cae sobre tu escritorio."
 
+#: src/glacia/ui/settings_window.py:142
 msgid "Pause effects"
 msgstr "Pausar efectos"
 
+#: src/glacia/ui/settings_window.py:143
 msgid "Stops the simulation without closing the app."
 msgstr "Detiene la simulación sin cerrar la aplicación."
 
+#: src/glacia/ui/settings_window.py:149
 msgid "Intensity"
 msgstr "Intensidad"
 
+#: src/glacia/ui/settings_window.py:152
 msgid "Size"
 msgstr "Tamaño"
 
+#: src/glacia/ui/settings_window.py:155
 msgid "Speed"
 msgstr "Velocidad"
 
+#: src/glacia/ui/settings_window.py:158
 msgid "Wind"
 msgstr "Viento"
 
+#: src/glacia/ui/settings_window.py:187
 msgid "Holiday lights"
 msgstr "Luces navideñas"
 
+#: src/glacia/ui/settings_window.py:189
 msgid "Hanging garland at the top edge, independent of the snow."
 msgstr "Guirnalda colgante en el borde superior, independiente de la nieve."
 
+#: src/glacia/ui/settings_window.py:192
 msgid "Enable garland"
 msgstr "Activar guirnalda"
 
+#: src/glacia/ui/settings_window.py:197
 msgid "Palette"
 msgstr "Paleta"
 
+#: src/glacia/ui/settings_window.py:206
 msgid "Scene"
 msgstr "Escena"
 
+#: src/glacia/ui/settings_window.py:215
 msgid "U spans"
 msgstr "Tramos en U"
 
+#: src/glacia/ui/settings_window.py:218
 msgid "Bulbs"
 msgstr "Bombillas"
 
+#: src/glacia/ui/settings_window.py:221
 msgid "Brightness"
 msgstr "Brillo"
 
+#: src/glacia/ui/settings_window.py:224
 msgid "Twinkle"
 msgstr "Parpadeo"
 
+#: src/glacia/ui/settings_window.py:227
 msgid "Sag"
 msgstr "Caída"
 
+#: src/glacia/ui/settings_window.py:230
 msgid "Top margin"
 msgstr "Margen superior"
 
+#: src/glacia/ui/settings_window.py:233
 msgid "Bulb size"
 msgstr "Tamaño de bombilla"
 
+#: src/glacia/ui/settings_window.py:238
 msgid "Accumulation"
 msgstr "Acumulación"
 
+#: src/glacia/ui/settings_window.py:240
 msgid "Snow that stays at the bottom edge of the screen."
 msgstr "Nieve que se queda en el borde inferior de la pantalla."
 
+#: src/glacia/ui/settings_window.py:243
 msgid "Accumulate snow"
 msgstr "Acumular nieve"
 
+#: src/glacia/ui/settings_window.py:248
 msgid "Maximum height"
 msgstr "Altura máxima"
 
+#: src/glacia/ui/settings_window.py:251
 msgid "Accumulation speed"
 msgstr "Velocidad de acumulación"
 
+#: src/glacia/ui/settings_window.py:255
 msgid "Automatic snowplow"
 msgstr "Quitanieves automático"
 
+#: src/glacia/ui/settings_window.py:256
 msgid "Passes every so often if there is accumulated snow."
 msgstr "Pasa cada cierto tiempo si hay nieve acumulada."
 
+#: src/glacia/ui/settings_window.py:262
 msgid "Passes every (min)"
 msgstr "Pasa cada (min)"
 
+#: src/glacia/ui/settings_window.py:266
 msgid "Send snowplow"
 msgstr "Enviar quitanieves"
 
+#: src/glacia/ui/settings_window.py:267
 msgid "Crosses the screen and clears the snow in its path."
 msgstr "Cruza la pantalla y retira la nieve a su paso."
 
+#: src/glacia/ui/settings_window.py:269
 msgid "Send"
 msgstr "Enviar"
 
+#: src/glacia/ui/settings_window.py:278
 msgid "Fun"
 msgstr "Diversión"
 
+#: src/glacia/ui/settings_window.py:280
 msgid "Shovel to clear snow and a pet that walks on it."
 msgstr "Pala para retirar nieve y una mascota que pasea por ella."
 
+#: src/glacia/ui/settings_window.py:284
 msgid "Shovel mode"
 msgstr "Modo pala"
 
+#: src/glacia/ui/settings_window.py:285
 msgid "Drag over the snow to clear it; turns off after 60 s."
 msgstr "Arrastra sobre la nieve para quitarla; se apaga solo a los 60 s."
 
+#: src/glacia/ui/settings_window.py:291
 msgid "Pet"
 msgstr "Mascota"
 
+#: src/glacia/ui/settings_window.py:302
 msgid "Wandering pet"
 msgstr "Mascota paseante"
 
+#: src/glacia/ui/settings_window.py:303
 msgid "Crosses the snow every so often and leaves footprints."
 msgstr "Cruza de vez en cuando por encima de la nieve y deja huellas."
 
+#: src/glacia/ui/settings_window.py:309
 msgid "Appears every (min)"
 msgstr "Aparece cada (min)"
 
+#: src/glacia/ui/settings_window.py:312
 msgid "Pet speed"
 msgstr "Velocidad de la mascota"
 
+#: src/glacia/ui/settings_window.py:317
 msgid "Summons it right away."
 msgstr "La invoca al momento."
 
+#: src/glacia/ui/settings_window.py:319
 msgid "Call"
 msgstr "Llamar"
 
+#: src/glacia/ui/settings_window.py:328
 msgid "Performance"
 msgstr "Rendimiento"
 
+#: src/glacia/ui/settings_window.py:331
 msgid "Frames per second"
 msgstr "Fotogramas por segundo"
 
+#: src/glacia/ui/settings_window.py:338
 msgid "Lite mode"
 msgstr "Modo ligero"
 
-msgid "On GNOME, the app enables the extension and exits at login (saves ~70 MB). The tray disappears; open settings with «glacia --settings»."
-msgstr "En GNOME, la app activa la extensión y se cierra al iniciar sesión (ahorra ~70 MB). La bandeja desaparece; abre ajustes con «glacia --settings»."
+#: src/glacia/ui/settings_window.py:340
+msgid ""
+"On GNOME, the app enables the extension and exits at login (saves ~70 MB). "
+"The tray disappears; open settings with «glacia --settings»."
+msgstr ""
+"En GNOME, la app activa la extensión y se cierra al iniciar sesión (ahorra "
+"~70 MB). La bandeja desaparece; abre ajustes con «glacia --settings»."
 
+#: src/glacia/ui/settings_window.py:348
 msgid "Only available on GNOME."
 msgstr "Solo disponible en GNOME."
 
+#: src/glacia/ui/settings_window.py:353
 msgid "Overlay"
 msgstr "Superposición"
 
+#: src/glacia/ui/settings_window.py:357
 msgid "Where to draw"
 msgstr "Dónde dibujar"
 
+#: src/glacia/ui/settings_window.py:363
 msgid "Status"
 msgstr "Estado"
 
+#: src/glacia/ui/settings_window.py:366
 msgid "Backend"
 msgstr "Backend"
 
+#: src/glacia/ui/settings_window.py:371
 msgid "GNOME extension"
 msgstr "Extensión de GNOME"
 
+#: src/glacia/ui/settings_window.py:372
 msgid "Enable"
 msgstr "Activar"
 
-msgid "Version {version} · GPL-3.0-or-later"
-msgstr "Versión {version} · GPL-3.0-or-later"
+#: src/glacia/ui/settings_window.py:381
+#, python-format
+msgid "Version %s · GPL-3.0-or-later"
+msgstr "Versión %s · GPL-3.0-or-later"
 
+#: src/glacia/ui/settings_window.py:384
 msgid "Repository"
 msgstr "Repositorio"
 
+#: src/glacia/ui/settings_window.py:463
 msgid "Installed and active."
 msgstr "Instalada y activa."
 
+#: src/glacia/ui/settings_window.py:464
 msgid "Disabled: «gnome-extensions enable glacia@glacia.github.io»."
 msgstr "Desactivada: «gnome-extensions enable glacia@glacia.github.io»."
 
+#: src/glacia/ui/settings_window.py:465
 msgid "Failed to load: check «journalctl --user -b | grep glacia»."
 msgstr "Error al cargar: revisa «journalctl --user -b | grep glacia»."
 
+#: src/glacia/ui/settings_window.py:466
 msgid "Installed; log out and back in so GNOME loads it."
 msgstr "Instalada; reinicia la sesión para que GNOME la cargue."
 
+#: src/glacia/ui/settings_window.py:467
 msgid "Not installed: run ./dev-install.sh and log out."
 msgstr "No instalada: ejecuta ./dev-install.sh y reinicia la sesión."
 
+#: src/glacia/ui/settings_window.py:469
 msgid "Unknown status."
 msgstr "Estado desconocido."
 
+#: src/glacia/platform/detect.py:20
 msgid "Wayland overlay (layer-shell)"
 msgstr "overlay Wayland (layer-shell)"
 
+#: src/glacia/platform/detect.py:21
 msgid "always-on-top X11 window with click-through"
 msgstr "ventana X11 siempre visible con clics transparentes"
 
+#: src/glacia/platform/detect.py:22
 msgid "GNOME Shell extension"
 msgstr "extensión de GNOME Shell"
 
+#: src/glacia/platform/detect.py:23
 msgid "preview window"
 msgstr "ventana de previsualización"
-

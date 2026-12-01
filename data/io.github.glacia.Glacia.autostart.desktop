@@ -1,7 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Glacia
-Comment=Efectos ambientales para el escritorio
+Comment=Ambient effects for your desktop
+Comment[es]=Efectos ambientales para el escritorio
 Exec=glacia --autostart
 Icon=io.github.glacia.Glacia
 Terminal=false

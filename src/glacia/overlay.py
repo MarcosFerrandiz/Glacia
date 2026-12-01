@@ -182,8 +182,11 @@ class OverlayWindow(TransparentSurface):
         monitor: Gdk.Monitor | None = None,
         *,
         preview: bool = False,
+        on_shovel_idle=None,
     ) -> None:
         super().__init__(app, config, monitor, preview=preview)
+        self._on_shovel_idle = on_shovel_idle
+        self._shovel_timer = 0
         self.sim = ParticleSystem(
             kind=config.effect,
             intensity=config.intensity,
@@ -204,6 +207,35 @@ class OverlayWindow(TransparentSurface):
         gesture.connect("drag-begin", self._on_drag_begin)
         gesture.connect("drag-update", self._on_drag_update)
         self.area.add_controller(gesture)
+        self.connect("unrealize", self._on_unrealize)
+        self.connect("realize", self._on_realize)
+        if config.shovel_mode:
+            self._arm_shovel_timer()
+
+    # -- pala: apagado por inactividad -------------------------------------
+    def _arm_shovel_timer(self) -> None:
+        self._cancel_shovel_timer()
+        self._shovel_timer = GLib.timeout_add_seconds(
+            60, self._on_shovel_idle_timeout
+        )
+
+    def _cancel_shovel_timer(self) -> None:
+        if self._shovel_timer:
+            GLib.source_remove(self._shovel_timer)
+            self._shovel_timer = 0
+
+    def _on_shovel_idle_timeout(self) -> bool:
+        self._shovel_timer = 0
+        if self.config.shovel_mode and self._on_shovel_idle is not None:
+            self._on_shovel_idle()
+        return GLib.SOURCE_REMOVE
+
+    def _on_unrealize(self, _window) -> None:
+        self._cancel_shovel_timer()
+
+    def _on_realize(self, _window) -> None:
+        if self.config.shovel_mode:
+            self._arm_shovel_timer()
 
     def _apply_input_region(self) -> None:
         if self.config.shovel_mode:
@@ -237,6 +269,7 @@ class OverlayWindow(TransparentSurface):
             return
         self.pile.scoop(x, 30.0, 2.6)
         self.area.queue_draw()
+        self._arm_shovel_timer()
 
     def advance(self, dt: float) -> bool:
         self._accumulated += dt
@@ -278,6 +311,10 @@ class OverlayWindow(TransparentSurface):
             except Exception as error:
                 print(f"[glacia] cursor: {error}", flush=True)
             self._apply_input_region()
+            if config.shovel_mode:
+                self._arm_shovel_timer()
+            else:
+                self._cancel_shovel_timer()
 
     def _draw(self, _area, cr, width: int, height: int) -> None:
         cr.set_operator(cairo.OPERATOR_SOURCE)

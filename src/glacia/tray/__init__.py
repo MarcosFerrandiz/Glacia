@@ -111,5 +111,6 @@ class Tray:
         self.item.set_title(f"Glacia — {label}")
 
     def shutdown(self) -> None:
+        self.store.unwatch(self._on_changed)
         self.item.unregister()
         self.menu.unregister()

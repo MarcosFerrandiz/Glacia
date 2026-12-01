@@ -27,6 +27,7 @@ _WINDOW = ctypes.c_ulong
 _DISPLAY = ctypes.c_void_p
 
 XA_ATOM = 4
+XA_WINDOW = 33
 CLIENT_MESSAGE = 33
 SUBSTRUCTURE_NOTIFY = 0x00080000
 SUBSTRUCTURE_REDIRECT = 0x00100000
@@ -70,6 +71,8 @@ try:  # pragma: no cover - depende de las bibliotecas del sistema
         _DISPLAY, _WINDOW, ctypes.c_int, ctypes.c_int, ctypes.c_uint, ctypes.c_uint,
     ]
     _x11.XFlush.argtypes = [_DISPLAY]
+    _x11.XSetErrorHandler.argtypes = [ctypes.c_void_p]
+    _x11.XSetErrorHandler.restype = ctypes.c_void_p
     _xext.XShapeCombineRectangles.argtypes = [
         _DISPLAY, _WINDOW, ctypes.c_int, ctypes.c_int, ctypes.c_int,
         ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int,
@@ -111,8 +114,65 @@ class _XEvent(ctypes.Union):
     _fields_ = [("xclient", _ClientMessage), ("pad", ctypes.c_long * 24)]
 
 
+class _XErrorEvent(ctypes.Structure):
+    _fields_ = [
+        ("type", ctypes.c_int),
+        ("display", _DISPLAY),
+        ("resourceid", ctypes.c_ulong),
+        ("serial", ctypes.c_ulong),
+        ("error_code", ctypes.c_ubyte),
+        ("request_code", ctypes.c_ubyte),
+        ("minor_code", ctypes.c_ubyte),
+    ]
+
+
+#: errores benignos cuando una ventana desaparece entre dos llamadas Xlib
+_BAD_WINDOW = 3
+_BAD_DRAWABLE = 9
+_previous_error_handler = None
+_error_handler = None
+
+
 def available() -> bool:
     return _AVAILABLE
+
+
+def _install_error_handler() -> None:
+    """Evita que un BadWindow asíncrono termine el proceso.
+
+    Xlib instala por defecto un manejador que aborta. El nuestro ignora los
+    errores de ventana/drawable (carreras al destruir actores) y delega el
+    resto en el manejador anterior si existía.
+    """
+    global _previous_error_handler, _error_handler
+    if not _AVAILABLE:
+        return
+    handler_type = ctypes.CFUNCTYPE(ctypes.c_int, _DISPLAY, ctypes.c_void_p)
+
+    def _on_error(display, event):
+        try:
+            error = ctypes.cast(event, ctypes.POINTER(_XErrorEvent)).contents
+            if error.error_code in (_BAD_WINDOW, _BAD_DRAWABLE):
+                return 0
+        except Exception:
+            pass
+        if _previous_error_handler:
+            try:
+                return handler_type(_previous_error_handler)(display, event)
+            except Exception:
+                return 0
+        return 0
+
+    _error_handler = handler_type(_on_error)
+    try:
+        _previous_error_handler = _x11.XSetErrorHandler(
+            ctypes.cast(_error_handler, ctypes.c_void_p)
+        )
+    except Exception:
+        _error_handler = None
+
+
+_install_error_handler()
 
 
 def _warn(where: str, error: Exception) -> None:
@@ -280,7 +340,13 @@ def active_window() -> int:
             ctypes.byref(actual_type), ctypes.byref(actual_format),
             ctypes.byref(items), ctypes.byref(after), ctypes.byref(data),
         )
-        if status != 0 or not data.value or items.value == 0:
+        if (
+            status != 0
+            or actual_type.value != XA_WINDOW
+            or actual_format.value != 32
+            or items.value < 1
+            or not data.value
+        ):
             return 0
         return int(ctypes.cast(data, ctypes.POINTER(ctypes.c_ulong))[0])
     except Exception as error:  # pragma: no cover

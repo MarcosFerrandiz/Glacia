@@ -12,13 +12,17 @@ if [ "$destdir_prefix" != "$prefix" ]; then
 fi
 
 schemas="$prefix/share/glib-2.0/schemas"
-if [ -d "$schemas" ] && command -v glib-compile-schemas >/dev/null 2>&1; then
-  glib-compile-schemas "$schemas"
+compile_schemas=/usr/bin/glib-compile-schemas
+[ -x "$compile_schemas" ] || compile_schemas="$(command -v glib-compile-schemas || true)"
+if [ -d "$schemas" ] && [ -n "$compile_schemas" ]; then
+  "$compile_schemas" "$schemas"
 fi
 
 apps="$prefix/share/applications"
-if [ -d "$apps" ] && command -v update-desktop-database >/dev/null 2>&1; then
-  update-desktop-database "$apps" || true
+update_desktop=/usr/bin/update-desktop-database
+[ -x "$update_desktop" ] || update_desktop="$(command -v update-desktop-database || true)"
+if [ -d "$apps" ] && [ -n "$update_desktop" ]; then
+  "$update_desktop" "$apps" || true
 fi
 
 printf '\nGlacia instalado. Inícialo con: glacia\n'

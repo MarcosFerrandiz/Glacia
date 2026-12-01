@@ -12,23 +12,61 @@ resultado ya está versionado.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
 import sys
+import tempfile
+import urllib.parse
 import urllib.request
+import zipfile
 
 from PIL import Image
 
-CAT_GIF = "https://opengameart.org/sites/default/files/cat-preview.gif"
+#: límite de Pillow frente a imágenes descomunales (bombas de descompresión)
+Image.MAX_IMAGE_PIXELS = 20_000_000
+
+CAT_ZIP = "https://opengameart.org/sites/default/files/cat%20sprite.zip"
 PENGUIN_GIF = "https://opengameart.org/sites/default/files/lr_penguin_walk.gif"
+CAT_WALK = "cat sprite/catwalkx4.gif"
+
+#: SHA-256 de los originales CC0; si cambian, actualiza el hash conscientemente
+SHA256 = {
+    CAT_ZIP: "370fcc5c7c6f6a4388fdde08892b30b126de83518a1a4f94f9282b00b1e28376",
+    PENGUIN_GIF: "151716603fe81bd4542fa7276dae9a1c83873904433ecb622afe41ee30896d03",
+}
+CAT_WALK_SHA256 = "cdf3ab76776a1fdf02926d2c3fcdb3fa60f2147b0f77468f554e9d34d15cb510"
+
+
+def file_sha256(path: pathlib.Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def download(url: str, target: pathlib.Path) -> None:
-    if target.exists():
+    expected = SHA256.get(url)
+    if expected is None:
+        raise ValueError(f"URL no permitida: {url}")
+    if target.exists() and file_sha256(target) == expected:
         return
+
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https":
+        raise ValueError(f"solo se permite HTTPS: {url}")
+
     target.parent.mkdir(parents=True, exist_ok=True)
     print(f"descargando {url}")
-    urllib.request.urlretrieve(url, target)
+    with urllib.request.urlopen(url, timeout=30) as response:  # nosec B310
+        data = response.read()
+    actual = hashlib.sha256(data).hexdigest()
+    if actual != expected:
+        raise ValueError(
+            f"hash inesperado para {url}: {actual} (esperado {expected})"
+        )
+    target.write_bytes(data)
 
 
 def gif_frames(path: pathlib.Path) -> list[Image.Image]:
@@ -61,16 +99,25 @@ def strip(frames: list[Image.Image]) -> Image.Image:
 
 
 def main() -> None:
-    work = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/glacia-pets")
+    work = pathlib.Path(
+        sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="glacia-pets-")
+    )
+    work.mkdir(parents=True, exist_ok=True)
     root = pathlib.Path(__file__).resolve().parent.parent
     out = root / "extension" / "assets" / "pets"
 
-    download(CAT_GIF, work / "cat.gif")
+    download(CAT_ZIP, work / "cat.zip")
     download(PENGUIN_GIF, work / "penguin.gif")
+
+    with zipfile.ZipFile(work / "cat.zip") as archive:
+        cat_gif = work / "catwalkx4.gif"
+        cat_gif.write_bytes(archive.read(CAT_WALK))
+    if file_sha256(cat_gif) != CAT_WALK_SHA256:
+        raise ValueError("hash inesperado del GIF de caminar del gato")
 
     cat = [
         key_background(frame, (164, 117, 160))
-        for frame in gif_frames(work / "cat.gif")
+        for frame in gif_frames(cat_gif)
     ]
     cat_dir = out / "cat"
     cat_dir.mkdir(parents=True, exist_ok=True)

@@ -21,6 +21,8 @@ _cache: dict[str, gettext.NullTranslations] = {}
 
 
 def _localedirs():
+    # Override de desarrollo/empaquetado: debe apuntar a un directorio propio
+    # y de confianza; no lo expongas a entradas no confiables.
     override = os.environ.get("GLACIA_LOCALEDIR")
     if override:
         yield Path(override)

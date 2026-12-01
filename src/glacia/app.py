@@ -365,6 +365,7 @@ class GlaciaApplication(Adw.Application):
                 self.config,
                 monitor,
                 preview=self.backend == detect.PREVIEW,
+                on_shovel_idle=self._disable_shovel_mode,
             )
             window.present()
             self._overlays.append(window)
@@ -413,6 +414,9 @@ class GlaciaApplication(Adw.Application):
             window.apply(config)
         for window in self._lights:
             window.apply(config)
+
+    def _disable_shovel_mode(self) -> None:
+        self.store.set("shovel_mode", False)
 
     # -- acciones -----------------------------------------------------------
     def _on_toggle(self, _action, _param) -> None:

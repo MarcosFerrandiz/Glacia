@@ -378,9 +378,7 @@ class SettingsWindow(Adw.ApplicationWindow):
 
         about = Adw.ActionRow(
             title="Glacia",
-            subtitle=_("Version {version} · GPL-3.0-or-later").format(
-                version=__version__
-            ),
+            subtitle=_("Version %s · GPL-3.0-or-later") % __version__,
         )
         link = Gtk.LinkButton.new_with_label(
             "https://github.com/MarcosFerrandiz/Glacia", _("Repository")

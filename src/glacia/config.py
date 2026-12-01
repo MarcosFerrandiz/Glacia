@@ -97,8 +97,22 @@ def _dev_schema_source() -> Gio.SettingsSchemaSource | None:
     )
     if stale:
         shutil.copyfile(xml, target)
+        compiler = next(
+            (
+                candidate
+                for candidate in (
+                    "/usr/bin/glib-compile-schemas",
+                    "/usr/local/bin/glib-compile-schemas",
+                )
+                if Path(candidate).exists()
+            ),
+            None,
+        ) or shutil.which("glib-compile-schemas")
+        if compiler is None:
+            print("[glacia] falta glib-compile-schemas", flush=True)
+            return None
         result = subprocess.run(
-            ["glib-compile-schemas", "--targetdir", str(cache), str(cache)],
+            [compiler, "--targetdir", str(cache), str(cache)],
             check=False,
             capture_output=True,
             text=True,
